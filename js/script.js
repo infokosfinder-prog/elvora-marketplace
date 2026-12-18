@@ -731,25 +731,6 @@ $("#tombolProfil").onclick = e => {
 document.addEventListener("click", () => $("#menuProfil").hidden = true);
 $("#keluarAdmin").onclick = $("#keluarProfil").onclick = () => { localStorage.removeItem("admin"); location.href = "masuk.html"; };
 
-// ----- Promosi -----
-function tampilPromo() {
-  $("#daftarPromo").innerHTML = ambil("promo", []).map((p, i) => `<div class="brs"><p><b>${aman(p.judul)}</b><small>Diskon ${p.diskon}%</small></p><button class="btn" data-i="${i}">Hapus</button></div>`).join("") || kosong;
-}
-$("#formPromo").addEventListener("submit", e => {
-  e.preventDefault();
-  const judul = e.target.elements.judul.value.trim(), diskon = Number(e.target.elements.diskon.value);
-  const salah = !judul || diskon < 1 || diskon > 90;
-  $("#errPromo").textContent = salah ? "Isi nama promo dan diskon 1–90%" : "";
-  if (salah) return;
-  simpan("promo", [...ambil("promo", []), { judul, diskon }]);
-  e.target.reset();
-  tampilPromo();
-});
-$("#daftarPromo").onclick = e => {
-  if (!e.target.dataset.i) return;
-  simpan("promo", ambil("promo", []).filter((_, i) => i !== Number(e.target.dataset.i)));
-  tampilPromo();
-};
 
 // ----- Data contoh untuk demo -----
 $("#contoh").onclick = () => {
@@ -793,5 +774,5 @@ fToko.addEventListener("submit", e => {
 });
 $("#isiContoh").onclick = () => { $("#contoh").click(); pesan("Data contoh ditambahkan"); };
 $("#keluarPengaturan").onclick = () => $("#keluarAdmin").click();
-dasbor(); tampilPromo(); buka();
+dasbor(); buka();
 }
